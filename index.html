@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小六学习馆 · Grade 6 Study Hub</title>
+<style>
+  :root{
+    --paper:#F7F5F0;
+    --paper-deep:#EDEAE1;
+    --indigo:#2F4664;
+    --indigo-deep:#233A57;
+    --indigo-soft:#DCE2EA;
+    --orange:#E8863A;
+    --orange-soft:#F9E8D8;
+    --ink:#33302A;
+    --ink-soft:#7C776E;
+    --card:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif;}
+  .en{font-family:Georgia,'Times New Roman',serif;font-style:italic;color:var(--ink-soft);}
+
+  /* ===== 顶部导航 ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,245,240,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--paper-deep);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    min-width:38px;height:38px;padding:0 9px;border-radius:999px;
+    background:var(--indigo);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:700;letter-spacing:1px;
+  }
+  .brand-name{font-size:17px;letter-spacing:.5px;}
+  .brand-name small{display:block;font-size:11px;color:var(--ink-soft);letter-spacing:2px;font-style:italic;}
+  nav{display:flex;gap:26px;font-size:14.5px;}
+  nav a{color:var(--ink);text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent;transition:.2s;}
+  nav a:hover{border-color:var(--orange);color:var(--indigo-deep);}
+
+  /* ===== 首屏 ===== */
+  .hero{
+    max-width:1080px;margin:0 auto;padding:64px 24px 40px;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+  }
+  .hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.28;letter-spacing:1px;font-weight:600;}
+  .hero h1 .hl{color:var(--orange);}
+  .hero .en-line{font-size:15px;margin:14px 0 26px;letter-spacing:.4px;}
+  .hero p.lead{font-size:15.5px;color:var(--ink-soft);margin-bottom:30px;max-width:30em;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:13px 30px;border-radius:999px;
+    font-size:15px;text-decoration:none;cursor:pointer;border:none;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn-main{background:var(--indigo-deep);color:#fff;}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(35,58,87,.25);}
+  .btn-sub{background:transparent;color:var(--indigo-deep);border:1.5px solid var(--indigo);}
+  .btn-sub:hover{background:var(--indigo-soft);}
+  .hero-art{position:relative;height:300px;}
+  .blob{position:absolute;border-radius:50%;}
+  .blob-1{width:230px;height:230px;background:var(--indigo-soft);top:8px;left:30px;}
+  .blob-2{width:120px;height:120px;background:var(--orange-soft);bottom:14px;right:26px;}
+  .blob-3{width:64px;height:64px;background:var(--orange);opacity:.85;top:40px;right:70px;}
+  .blob-4{width:34px;height:34px;background:var(--indigo);bottom:70px;left:8px;opacity:.7;}
+  .hero-tag{
+    position:absolute;top:112px;left:96px;background:#fff;border-radius:14px;
+    padding:12px 18px;font-size:13.5px;box-shadow:0 10px 26px rgba(51,48,42,.12);
+    line-height:1.45;
+  }
+  .hero-tag b{color:var(--indigo-deep);}
+  .hero-tag small{color:var(--ink-soft);font-style:italic;}
+
+  /* ===== 通用小节 ===== */
+  section{max-width:1080px;margin:0 auto;padding:58px 24px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;}
+  .sec-head h2{font-size:26px;letter-spacing:1px;font-weight:600;}
+  .sec-head .en{font-size:14px;}
+  .sec-line{width:56px;height:3px;background:var(--orange);border-radius:2px;margin-bottom:26px;}
+
+  /* ===== 学科卡 ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:22px;}
+  .card{
+    background:var(--card);border-radius:18px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(51,48,42,.07);
+    transition:transform .18s,box-shadow .18s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(51,48,42,.13);}
+  .card-img{
+    height:168px;display:flex;align-items:center;justify-content:center;
+    font-size:40px;color:#fff;position:relative;
+  }
+  .card-img small{
+    position:absolute;bottom:8px;right:10px;color:rgba(255,255,255,.85);
+    font-size:11px;font-style:italic;
+  }
+  .img-a{background:linear-gradient(135deg,var(--indigo) 0%,var(--indigo-deep) 100%);}
+  .img-b{background:linear-gradient(135deg,var(--orange) 0%,#C2682A 100%);}
+  .img-c{background:linear-gradient(135deg,#7A8AA0 0%,var(--indigo-deep) 100%);}
+  .img-d{background:linear-gradient(135deg,#E7D3B8 0%,var(--orange) 100%);}
+  .badge{
+    position:absolute;top:12px;left:12px;background:#fff;color:var(--indigo-deep);
+    font-size:12px;padding:4px 12px;border-radius:999px;font-weight:600;
+    box-shadow:0 3px 8px rgba(0,0,0,.12);
+  }
+  .card-body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column;}
+  .card-body h3{font-size:17px;margin-bottom:4px;letter-spacing:.5px;}
+  .card-body .en{font-size:12.5px;margin-bottom:10px;}
+  .card-body p{font-size:13.5px;color:var(--ink-soft);flex:1;}
+  .price-row{margin-top:14px;display:flex;justify-content:space-between;align-items:center;}
+  .price{color:var(--indigo-deep);font-weight:700;font-size:16px;}
+  .price small{font-size:11px;color:var(--ink-soft);font-weight:400;font-style:italic;}
+
+  /* ===== 关于 ===== */
+  .about{
+    background:var(--paper-deep);border-radius:24px;padding:42px 38px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;
+  }
+  .about h3{font-size:20px;margin-bottom:12px;}
+  .about p{font-size:14.5px;color:var(--ink-soft);margin-bottom:10px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .stat{
+    background:#fff;border-radius:16px;padding:18px 12px;text-align:center;
+    box-shadow:0 4px 12px rgba(51,48,42,.06);
+  }
+  .stat b{display:block;font-size:22px;color:var(--indigo-deep);font-weight:700;}
+  .stat span{font-size:12px;color:var(--ink-soft);}
+  .stat em{display:block;font-size:10.5px;font-style:italic;color:var(--orange);margin-top:2px;}
+
+  /* ===== 领取 ===== */
+  .book{
+    background:#fff;border-radius:24px;padding:42px 38px;
+    box-shadow:0 8px 22px rgba(51,48,42,.08);
+  }
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:22px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:13.5px;color:var(--ink);}
+  .field label i{color:var(--orange);font-style:normal;}
+  .field input,.field textarea,.field select{
+    border:1.5px solid var(--paper-deep);border-radius:12px;
+    padding:11px 14px;font-size:14.5px;background:var(--paper);
+    outline:none;transition:border-color .2s;font-family:inherit;color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--indigo);}
+  .form-note{
+    grid-column:1/-1;font-size:12.5px;color:var(--ink-soft);
+    background:var(--orange-soft);border-radius:10px;padding:10px 14px;
+  }
+  .toast{
+    display:none;grid-column:1/-1;
+    background:var(--indigo-soft);color:var(--indigo-deep);
+    border-radius:12px;padding:12px 16px;font-size:14px;text-align:center;
+  }
+
+  /* ===== 页脚 ===== */
+  footer{
+    border-top:1px solid var(--paper-deep);background:var(--paper);
+    padding:34px 24px;text-align:center;
+  }
+  footer .serif{font-size:16px;margin-bottom:6px;}
+  footer p{font-size:12.5px;color:var(--ink-soft);}
+  .trial-note{
+    display:inline-block;margin-top:12px;
+    border:1px dashed var(--orange);color:var(--orange);
+    font-size:12px;padding:5px 16px;border-radius:999px;
+  }
+
+  /* ===== 移动端 ===== */
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:40px;}
+    .hero-art{height:230px;}
+    .about{grid-template-columns:1fr;padding:30px 24px;}
+    .book-grid{grid-template-columns:1fr;}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">学</div>
+      <div class="brand-name serif">小六学习馆<small>Grade 6 Study Hub</small></div>
+    </div>
+    <nav>
+      <a href="#subjects">科目锦囊</a>
+      <a href="#about">关于本馆</a>
+      <a href="#signup">领取资料</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<div class="hero">
+  <div>
+    <h1 class="serif">陪孩子把<span class="hl">六年级</span><br>走得稳稳当当<br>Steady steps, sure progress.</h1>
+    <div class="en-line en">Grade 6 Study Hub · Notes &amp; habits that actually work</div>
+    <p class="lead">一位六年级孩子的家长整理的学习锦囊：各科要点、错题方法、时间规划，全部原创归纳、免费共享。不贩卖焦虑，只讲能落地的做法。</p>
+    <div class="btn-row">
+      <a href="#subjects" class="btn btn-main">看科目锦囊 · View</a>
+      <a href="#signup" class="btn btn-sub">领取资料 · Get notes</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="hero-tag">
+      <b>先抓习惯</b> · 错题本先行<br>
+      <small>Fix habits first, scores follow</small>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 科目 ===== -->
+<section id="subjects">
+  <div class="sec-head"><h2 class="serif">科目锦囊</h2><span class="en">Subject Notes</span></div>
+  <div class="sec-line"></div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img img-a"><span>📖</span><span class="badge">重在积累</span><small>Illustration</small></div>
+      <div class="card-body">
+        <h3 class="serif">语文积累</h3><div class="en">Chinese · Reading</div>
+        <p>古诗文过关表：必背篇目按周拆解；阅读按"概括+赏析+主旨"三类答题；作文攒素材本，每周两条生活细节。</p>
+        <div class="price-row"><span class="price">每周 30 分钟 <small>daily habit</small></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img img-b"><span>🧮</span><span class="badge">先算后想</span><small>Illustration</small></div>
+      <div class="card-body">
+        <h3 class="serif">数学思维</h3><div class="en">Math · Logic</div>
+        <p>计算零失误是底线：每日 10 题限时练；应用题画线段图；分数与圆的图形题动手折一折、剪一剪再算。</p>
+        <div class="price-row"><span class="price">每日 15 分钟 <small>daily drill</small></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img img-c"><span>🔤</span><small>Illustration</small></div>
+      <div class="card-body">
+        <h3 class="serif">英语基础</h3><div class="en">English · Basics</div>
+        <p>词汇按主题归堆记（食物、天气、校园）；语法抓"时态+疑问句"两条主线；听力靠每天 10 分钟磨耳朵。</p>
+        <div class="price-row"><span class="price">每日 10 分钟 <small>daily listen</small></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img img-d"><span>⏰</span><small>Illustration</small></div>
+      <div class="card-body">
+        <h3 class="serif">习惯养成</h3><div class="en">Habits &amp; Focus</div>
+        <p>错题本每周五回看一次；作业用番茄钟拆段；周末先列"任务清单"再玩。习惯立住了，成绩自己会爬。</p>
+        <div class="price-row"><span class="price">每周复盘一次 <small>weekly review</small></span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 关于 ===== -->
+<section id="about">
+  <div class="sec-head"><h2 class="serif">关于本馆</h2><span class="en">About</span></div>
+  <div class="sec-line"></div>
+  <div class="about">
+    <div>
+      <h3 class="serif">一位家长的自用整理，顺手共享</h3>
+      <p>孩子上六年级，找资料踩过不少坑，索性自己动手：把要点归纳成表、把方法压成一句话、把计划排成周历。整理的东西自家娃先用，好用才放上来。</p>
+      <p class="en" style="font-size:13px;">A parent-built study hub — notes we write ourselves, tested at home first, and shared for free. No anxiety-selling, just what works.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>主科全覆盖</span><em>Subjects covered</em></div>
+      <div class="stat"><b>20+</b><span>原创整理单</span><em>Original sheets</em></div>
+      <div class="stat"><b>¥0</b><span>全部免费</span><em>Free forever</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 领取 ===== -->
+<section id="signup">
+  <div class="sec-head"><h2 class="serif">领取资料</h2><span class="en">Get the Notes</span></div>
+  <div class="sec-line"></div>
+  <div class="book">
+    <p style="font-size:14px;color:var(--ink-soft);">留下联系方式和孩子年级，资料整理好后第一时间发给您。<br><span class="en" style="font-size:12px;">Leave your contact — the notes will be sent as soon as they're ready.</span></p>
+    <form class="book-grid" id="bookForm">
+      <div class="field"><label>称呼 <i>*</i></label><input type="text" name="name" placeholder="您怎么称呼" required></div>
+      <div class="field"><label>手机号 <i>*</i></label><input type="tel" name="phone" pattern="1[3-9][0-9]{9}" placeholder="11 位手机号" required></div>
+      <div class="field"><label>孩子年级</label>
+        <select name="grade">
+          <option>六年级（小升初冲刺）</option><option>五年级</option><option>四年级</option><option>其他年级</option>
+        </select>
+      </div>
+      <div class="field"><label>最想要哪科</label>
+        <select name="subject">
+          <option>语文积累</option><option>数学思维</option><option>英语基础</option><option>习惯养成计划</option><option>全套都要</option>
+        </select>
+      </div>
+      <div class="field full"><label>备注</label><textarea name="note" rows="3" placeholder="孩子薄弱环节、想解决的问题等"></textarea></div>
+      <div class="form-note">※ 试验版说明：本表单暂未接入后端，提交不会真正保存。<br><span class="en" style="font-size:11px;">Trial build — this form is a frontend demo only.</span></div>
+      <div class="toast" id="toast">✓ 收到！试验版暂未保存数据——正式上线后会接入领取后台。</div>
+      <div class="field full"><button type="submit" class="btn btn-main" style="width:100%;">提交领取 · Submit</button></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="serif">小六学习馆 · Grade 6 Study Hub</div>
+  <p>本站部署于 learn919.pi（占位示意，请改为实际域名）· 仅 Pi 浏览器内可访问<br><span class="en" style="font-size:11.5px;">Hosted at learn919.pi — reachable inside Pi Browser</span></p>
+  <span class="trial-note">待替换：资料成品 / 域名 / 联系方式</span>
+</footer>
+
+<script>
+  document.getElementById('bookForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('toast').style.display='block';
+    this.reset();
+  });
+</script>
+</body>
+</html>
